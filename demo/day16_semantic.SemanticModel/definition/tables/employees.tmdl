@@ -1,0 +1,97 @@
+table employees
+	lineageTag: 27cd4e17-484f-4d52-bb8a-4b382e2a638c
+	sourceLineageTag: [dbo].[employees]
+
+	column emp_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a6539d43-8e31-4b23-9c67-71552e7bca21
+		sourceLineageTag: emp_id
+		summarizeBy: sum
+		sourceColumn: emp_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: cf08c989-1727-45ad-b179-3c86bc8efcb4
+		sourceLineageTag: name
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column department
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 906970d1-4df2-4f61-9dcc-476d06155d89
+		sourceLineageTag: department
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 85fec1f9-c796-4842-a2a6-c2ddd143ab7b
+		sourceLineageTag: region
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column salary
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(10, 2)
+		lineageTag: 749c693c-26fe-4250-a440-579c8823c102
+		sourceLineageTag: salary
+		summarizeBy: sum
+		sourceColumn: salary
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column ssn
+		dataType: string
+		sourceProviderType: varchar(20)
+		lineageTag: 9ac3d640-5d43-4e53-8e19-ae4c3d5e6204
+		sourceLineageTag: ssn
+		summarizeBy: none
+		sourceColumn: ssn
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 48a2dcae-911d-40f7-9084-dd2e72bbc903
+		sourceLineageTag: email
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column manager_region
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 50ba022f-da52-4948-828c-283e0c375950
+		sourceLineageTag: manager_region
+		summarizeBy: none
+		sourceColumn: manager_region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition employees = entity
+		mode: directLake
+		source
+			entityName: employees
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
